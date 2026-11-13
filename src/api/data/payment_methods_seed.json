@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Efectivo ($)",
+    "method": "cash",
+    "details": "Pago en efectivo en divisas (USD). Billetes en buen estado y sin roturas."
+  },
+  {
+    "name": "Efectivo (EUR)",
+    "method": "cash",
+    "details": "Pago en efectivo en Euros (EUR)."
+  },
+  {
+    "name": "Transferencia Internacional (Banesco Panama)",
+    "method": "bank_transfer",
+    "details": "Transferencia internacional hacia cuenta de Banesco Panamá. Cuenta N° 0134-xxxx-xxxx-xxxx."
+  },
+  {
+    "name": "Pago Movil",
+    "method": "mobile_pay",
+    "details": "Pago Móvil interbancario a tasa oficial BCV. Teléfono: 0414-1234567, CI: V-12345678, Banco: Mercantil."
+  },
+  {
+    "name": "Transferencia Bancaria (Mercantil)",
+    "method": "bank_transfer",
+    "details": "Transferencia bancaria en Bolívares (Banco Mercantil 0105). Cuenta corriente N° 0105-xxxx-xxxx-xxxx."
+  },
+  {
+    "name": "Binance",
+    "method": "binance",
+    "details": "Binance Pay / USDT. Pay ID: 123456789."
+  }
+]

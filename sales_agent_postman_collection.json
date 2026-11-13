@@ -1,0 +1,1644 @@
+{
+	"info": {
+		"_postman_id": "sales-agent-api-collection",
+		"name": "Sales Agent API",
+		"description": "Complete collection for testing the Sales Agent API endpoints (Clients, Products, Sale Orders, and LangGraph Chat Agent).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "client_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "product_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "order_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "payment_method_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "delivery_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "rate_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "chat_id",
+			"value": "session-test-001",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Seed Admin User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/auth/seed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"seed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login (Get JWT Token)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('access_token', data.access_token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"login\": \"admin@salesagent.com\",\n  \"password\": \"AdminSecret2026!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User Profile (/auth/me)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register User (Admin Only)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"client1@example.com\",\n  \"username\": \"client1\",\n  \"password\": \"ClientSecret123!\",\n  \"role\": \"client\",\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Users (Admin Only)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/users?skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"users"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "100"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Root",
+			"item": [
+				{
+					"name": "Health Check (Root)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Clients",
+			"item": [
+				{
+					"name": "Create Client",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('client_id', data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Juan Pérez\",\n  \"phone\": \"+584121234567\",\n  \"address\": \"Av. Principal, Edificio Torre A, Apto 4B\",\n  \"rif_ci\": \"V-12345678\",\n  \"email\": \"juan.perez@example.com\",\n  \"google_maps_link\": \"https://maps.google.com/?q=10.4806,-66.9036\",\n  \"city\": \"Caracas\",\n  \"country\": \"Venezuela\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/clients/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"clients",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Clients",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/clients/?skip=0&limit=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"clients",
+								""
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "50"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Client by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/clients/{{client_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"clients",
+								"{{client_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Client",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"address\": \"Nueva Dirección, Urb. Los Palos Grandes\",\n  \"phone\": \"+584249876543\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/clients/{{client_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"clients",
+								"{{client_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Client",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/clients/{{client_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"clients",
+								"{{client_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Seed Products (Games & Consoles)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/products/seed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"seed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Embeddings for All Products",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"force\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products/embed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"embed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Embedding for Specific Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": \"{{product_id}}\",\n    \"force\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products/embed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"embed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('product_id', data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Laptop Pro 16 pulg\",\n  \"unit_price\": 1200.0,\n  \"included_taxes\": [16]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/?skip=0&limit=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								""
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "50"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/{{product_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"{{product_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"unit_price\": 1150.0,\n  \"included_taxes\": [16]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products/{{product_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"{{product_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/products/{{product_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"{{product_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Sale Orders",
+			"item": [
+				{
+					"name": "Create Sale Order (Auto-calculated)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('order_id', data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"order_date\": \"2026-11-08\",\n  \"state\": \"draft\",\n  \"client_id\": \"{{client_id}}\",\n  \"currency_rate\": 60.5,\n  \"currency_rate_date\": \"2026-11-08\",\n  \"delivery_method\": \"delivery\",\n  \"delivery_address\": \"Av. Francisco de Miranda, Edif. Torre Parque\",\n  \"observations\": \"Delivery during office hours\",\n  \"lines\": [\n    {\n      \"product_id\": \"{{product_id}}\",\n      \"price_unit\": 1200.0,\n      \"quantity\": 2,\n      \"discount\": 10.0,\n      \"included_taxes\": [16]\n    }\n  ],\n  \"payment_methods\": [\n    {\n      \"name\": \"Mobile Payment Banesco\",\n      \"method\": \"mobile_pay\",\n      \"details\": \"Ref 123456\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Sale Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/orders/?skip=0&limit=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders",
+								""
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "50"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Sale Order by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/orders/{{order_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders",
+								"{{order_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Sale Order (Auto-recalculated)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"state\": \"confirmed\",\n  \"currency_rate\": 62.0,\n  \"observations\": \"Order confirmed by customer with updated rate\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders/{{order_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders",
+								"{{order_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Sale Order",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/orders/{{order_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders",
+								"{{order_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment Methods",
+			"item": [
+				{
+					"name": "Seed Payment Methods",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/payment-methods/seed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"payment-methods",
+								"seed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Embeddings for All Payment Methods",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"force\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/payment-methods/embed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"payment-methods",
+								"embed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Embedding for Specific Payment Method",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"payment_method_id\": \"{{payment_method_id}}\",\n    \"force\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/payment-methods/embed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"payment-methods",
+								"embed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Payment Method",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('payment_method_id', data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Banco Banesco\",\n  \"method\": \"bank_transfer\",\n  \"details\": \"Account 0134-xxxx-xxxx-xxxx\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/payment-methods/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"payment-methods",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Payment Methods",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/payment-methods/?skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"payment-methods",
+								""
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "100"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Payment Method by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/payment-methods/{{payment_method_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"payment-methods",
+								"{{payment_method_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Payment Method",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Banco Mercantil\",\n  \"method\": \"mobile_pay\",\n  \"details\": \"CI: 12345678, Phone: 0414-0000000\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/payment-methods/{{payment_method_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"payment-methods",
+								"{{payment_method_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Payment Method",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/payment-methods/{{payment_method_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"payment-methods",
+								"{{payment_method_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Delivery Methods",
+			"item": [
+				{
+					"name": "Seed Delivery Methods",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/delivery-methods/seed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delivery-methods",
+								"seed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Embeddings for All Delivery Methods",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"force\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/delivery-methods/embed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delivery-methods",
+								"embed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Embedding for Specific Delivery Method",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"delivery_method_id\": \"{{delivery_method_id}}\",\n    \"force\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/delivery-methods/embed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delivery-methods",
+								"embed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Delivery Method",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('delivery_id', data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"method\": \"delivery\",\n  \"address\": \"Av. Principal de Las Mercedes, Caracas\",\n  \"google_maps_link\": \"https://maps.google.com/?q=10.48,-66.86\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/delivery-methods/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delivery-methods",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Delivery Methods",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delivery-methods/?skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delivery-methods",
+								""
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "100"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Delivery Method by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delivery-methods/{{delivery_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delivery-methods",
+								"{{delivery_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Delivery Method",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"method\": \"pickup\",\n  \"address\": \"Main Store Warehouse, Caracas\",\n  \"google_maps_link\": \"https://maps.google.com/?q=10.49,-66.85\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/delivery-methods/{{delivery_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delivery-methods",
+								"{{delivery_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Delivery Method",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/delivery-methods/{{delivery_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delivery-methods",
+								"{{delivery_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Currency Rates",
+			"item": [
+				{
+					"name": "Update Current Currency Rate (BCV Scraping)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200 || pm.response.code === 201) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('rate_id', data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/currency-rates/update_current_currency_rate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency-rates",
+								"update_current_currency_rate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Currency Rate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('rate_id', data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"rate\": 45.5,\n  \"date\": \"2025-05-20\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency-rates/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency-rates",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Currency Rates",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/currency-rates/?skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency-rates",
+								""
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "100"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Currency Rate by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/currency-rates/{{rate_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency-rates",
+								"{{rate_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Currency Rate",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"rate\": 46.2,\n  \"date\": \"2025-05-21\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency-rates/{{rate_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency-rates",
+								"{{rate_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Currency Rate",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/currency-rates/{{rate_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency-rates",
+								"{{rate_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Knowledge",
+			"item": [
+				{
+					"name": "Upload Knowledge Document",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var data = pm.response.json();",
+									"    pm.collectionVariables.set('knowledge_id', data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Políticas de Garantía y Devolución",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/knowledge/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"knowledge",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Knowledge Documents",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/knowledge/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"knowledge",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Knowledge Document Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/knowledge/{{knowledge_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"knowledge",
+								"{{knowledge_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Knowledge Document",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Políticas Actualizadas",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/knowledge/{{knowledge_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"knowledge",
+								"{{knowledge_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Embeddings for All Knowledge Documents",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"force\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/knowledge/embed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"knowledge",
+								"embed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Embeddings for Specific Knowledge Document",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"knowledge_id\": \"{{knowledge_id}}\",\n    \"force\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/knowledge/embed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"knowledge",
+								"embed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Knowledge Document",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/knowledge/{{knowledge_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"knowledge",
+								"{{knowledge_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Chat Agent",
+			"item": [
+				{
+					"name": "Send Message to Agent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Hello, I would like to inquire about the price of the Laptop Pro and place an order for Juan Perez\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/chat/{{chat_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"chat",
+								"{{chat_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

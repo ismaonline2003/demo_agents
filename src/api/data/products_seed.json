@@ -1,0 +1,442 @@
+[
+  {
+    "name": "PlayStation 5 (PS5)",
+    "unit_price": 499.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 15
+  },
+  {
+    "name": "PlayStation 5 Digital Edition",
+    "unit_price": 449.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 15
+  },
+  {
+    "name": "Nintendo Switch 2",
+    "unit_price": 399.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 15
+  },
+  {
+    "name": "Xbox Series X",
+    "unit_price": 499.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 15
+  },
+  {
+    "name": "Xbox Series S",
+    "unit_price": 299.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 15
+  },
+  {
+    "name": "Grand Theft Auto V (GTA 5) (PS5)",
+    "unit_price": 29.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 30
+  },
+  {
+    "name": "Resident Evil 4 Remake (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Red Dead Redemption 2 (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Call of Duty: Modern Warfare III (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 30
+  },
+  {
+    "name": "Grand Theft Auto VI (GTA 6) (PS5)",
+    "unit_price": 79.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 30
+  },
+  {
+    "name": "Need for Speed Unbound (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Mortal Kombat 1 (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Dragon Ball: Sparking! Zero (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Minecraft (PS5)",
+    "unit_price": 29.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "The Witcher 3: Wild Hunt (PS5)",
+    "unit_price": 39.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "The Legend of Zelda: Breath of the Wild (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 30
+  },
+  {
+    "name": "The Legend of Zelda: Tears of the Kingdom (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 30
+  },
+  {
+    "name": "God of War (2018) (PS5)",
+    "unit_price": 39.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "God of War Ragnarök (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Elden Ring (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Cyberpunk 2077 (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "The Last of Us Part I (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "The Last of Us Part II Remastered (PS5)",
+    "unit_price": 49.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Super Mario Odyssey (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 30
+  },
+  {
+    "name": "Mario Kart 8 Deluxe (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 30
+  },
+  {
+    "name": "Super Smash Bros. Ultimate (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Ghost of Tsushima Director's Cut (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Marvel's Spider-Man Remastered (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Marvel's Spider-Man 2 (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Horizon Zero Dawn (PS5)",
+    "unit_price": 29.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Horizon Forbidden West (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Bloodborne (PS5)",
+    "unit_price": 19.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Sekiro: Shadows Die Twice (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Dark Souls III (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "DOOM Eternal (PS5)",
+    "unit_price": 39.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Half-Life 2 (PS5)",
+    "unit_price": 9.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Portal 2 (PS5)",
+    "unit_price": 9.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "The Elder Scrolls V: Skyrim Anniversary Edition (PS5)",
+    "unit_price": 49.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Fallout: New Vegas (PS5)",
+    "unit_price": 9.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Mass Effect Legendary Edition (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "BioShock: The Collection (PS5)",
+    "unit_price": 49.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Final Fantasy VII Remake Intergrade (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Persona 5 Royal (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Baldur's Gate 3 (PS5)",
+    "unit_price": 59.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Uncharted: Legacy of Thieves Collection (PS5)",
+    "unit_price": 49.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Hollow Knight (PS5)",
+    "unit_price": 14.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Stardew Valley (PS5)",
+    "unit_price": 14.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Hades (PS5)",
+    "unit_price": 24.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Halo: The Master Chief Collection (PS5)",
+    "unit_price": 39.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Gears 5 (PS5)",
+    "unit_price": 29.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Fortnite (PS5)",
+    "unit_price": 0.0,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Valorant (PS5)",
+    "unit_price": 0.0,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Apex Legends (PS5)",
+    "unit_price": 0.0,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "Overwatch 2 (PS5)",
+    "unit_price": 0.0,
+    "included_taxes": [
+      16
+    ],
+    "stock": 20
+  },
+  {
+    "name": "EA Sports FC 24 (PS5)",
+    "unit_price": 69.99,
+    "included_taxes": [
+      16
+    ],
+    "stock": 30
+  }
+]

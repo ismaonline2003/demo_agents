@@ -1,0 +1,17 @@
+[
+  {
+    "method": "pickup",
+    "address": "Local Comercial / Tienda Principal",
+    "google_maps_link": "https://maps.google.com/"
+  },
+  {
+    "method": "delivery",
+    "address": "Envío a domicilio en Caracas (Motorizado)",
+    "google_maps_link": null
+  },
+  {
+    "method": "other",
+    "address": "Envío por Agencia nacional (ZOOM / MRW)",
+    "google_maps_link": null
+  }
+]

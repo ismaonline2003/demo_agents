@@ -1,0 +1,44 @@
+services:
+  langfuse-server:
+    image: langfuse/langfuse:2
+    container_name: langfuse-server
+    restart: always
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://langfuse:langfuse123@langfuse-db:5432/langfuse
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=sales_agent_nextauth_secret_secure_key_2026_xyz
+      - SALT=sales_agent_salt_secure_random_key_2026_xyz
+      - TELEMETRY_ENABLED=false
+      # Initial Admin User Credentials & Project
+      - LANGFUSE_INIT_USER_EMAIL=${LANGFUSE_ADMIN_EMAIL:-admin@salesagent.com}
+      - LANGFUSE_INIT_USER_NAME=${LANGFUSE_ADMIN_NAME:-Admin}
+      - LANGFUSE_INIT_USER_PASSWORD=${LANGFUSE_ADMIN_PASSWORD:-admin123}
+      - LANGFUSE_INIT_PROJECT_NAME=sales-agent
+
+  langfuse-db:
+    image: postgres:16-alpine
+    container_name: langfuse-postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=langfuse
+      - POSTGRES_PASSWORD=langfuse123
+      - POSTGRES_DB=langfuse
+    ports:
+      # Expose on 5433 to avoid conflicts with your local PostgreSQL (port 5432)
+      - "5433:5432"
+    volumes:
+      - langfuse_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse -d langfuse"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  langfuse_postgres_data:

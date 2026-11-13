@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "sales_agent": "./src/agents/sales_agent/agent.py:agent"
+  },
+  "env": ".env"
+}
